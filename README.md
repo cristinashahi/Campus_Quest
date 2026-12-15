@@ -33,6 +33,7 @@ Phones only allow GPS on HTTPS pages, so publish with GitHub Pages:
 1. Push this folder to a GitHub repository.
 2. Repository → Settings → Pages → Source: *Deploy from a branch*, Branch: `main`, folder `/ (root)` → Save.
 3. After about a minute, open `https://<your-username>.github.io/<repo-name>/` on your phone and allow location access.
+4. To install it like an app: Chrome menu (⋮) → **Add to Home screen / Install app** (iPhone Safari: Share → **Add to Home Screen**). Campus Quest then opens full screen from its own icon.
 
 ## Technical check (automated tests)
 Needs Node.js 18 or newer. No installation needed.
@@ -47,5 +48,7 @@ Expected: `# tests 9`, `# pass 9`, `# fail 0`. The tests cover the distance calc
 - `app.js` — Quest Map UI and Quest Manager (check-in flow)
 - `geo.js` — Location Checker and Points & Badge System (pure functions, tested)
 - `quests.js` — temporary quest data
+- `manifest.webmanifest`, `sw.js`, `icon-*.png` — make the app installable on a phone (PWA)
+- `sprites.js` — pixel-art treasure chests, coins and badge medals (drawn as SVG, no image files)
 - `tests/geo.test.js` — technical check
 - `AI_USAGE.md` — record of AI use
