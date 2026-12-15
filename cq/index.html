@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campus Quest — Inha Treasure Map</title>
+  <meta name="theme-color" content="#5a2e14">
+  <meta name="description" content="Explore Inha University by finding treasure quests and checking in with GPS.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Campus Quest">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="banner">
+    <h1>CAMPUS QUEST</h1>
+    <div id="score" class="score" aria-live="polite"><span class="coin-ico"></span><span id="score-num">0</span> pts</div>
+  </header>
+
+  <!-- Quest Map UI: S1-AC1 (map shows selectable quest locations) -->
+  <section class="map-scroll">
+    <div class="map-title">INHA TREASURE MAP · 인하 보물지도</div>
+    <div id="map" aria-label="Inha campus treasure map"></div>
+    <div class="vignette"></div>
+    <div class="compass" aria-hidden="true">N<br>✦</div>
+  </section>
+  <p class="hint">Tap a treasure chest to open its quest scroll</p>
+
+  <main>
+    <section class="card">
+      <h2>📜 Quest Log</h2>
+      <ul id="quest-list"></ul>
+    </section>
+
+    <section class="card">
+      <h2>🏅 Badge Collection</h2>
+      <div id="badges"></div>
+    </section>
+
+    <section class="card small">
+      <label class="toggle"><input type="checkbox" id="demo"> <span>Demo mode: pretend I am standing at the selected quest</span></label>
+      <p class="muted">Demo mode is a <b>simulated location</b> for classroom demos. Real check-ins use the phone's GPS.</p>
+      <p class="muted">Privacy: your location is read only when you press <i>Check in</i> and is never saved. Only completed quest IDs and points are stored on this device.</p>
+      <button id="reset" class="link">Reset my progress</button>
+    </section>
+  </main>
+
+  <!-- S1-AC2 + S2: the quest scroll that opens from a treasure chest -->
+  <div id="scroll-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Quest scroll">
+    <div class="scroll">
+      <div class="rod"></div>
+      <div class="paper">
+        <button class="close" id="close-scroll" aria-label="Close scroll">✕</button>
+        <section id="details"></section>
+        <!-- S2-AC1 / S2-AC2: check-in result, points and badge progress -->
+        <section id="result" class="hidden" aria-live="polite"></section>
+      </div>
+      <div class="rod"></div>
+    </div>
+  </div>
+
+  <!-- New badge celebration -->
+  <div id="badge-pop" class="modal hidden" role="dialog" aria-modal="true" aria-label="New badge">
+    <div class="pop">
+      <div class="shine"></div>
+      <div id="badge-pop-medal" class="pop-medal"></div>
+      <p class="pop-small">NEW BADGE UNLOCKED!</p>
+      <h3 id="badge-pop-name"></h3>
+      <button class="primary" id="badge-pop-ok">Awesome!</button>
+    </div>
+  </div>
+
+  <div id="fx" aria-hidden="true"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
